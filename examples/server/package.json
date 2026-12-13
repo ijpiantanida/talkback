@@ -1,13 +1,13 @@
 {
   "name": "talkback-example-server",
   "version": "0.0.1",
-  "packageManager": "pnpm@12.15.0",
+  "packageManager": "pnpm@12.29.0",
   "main": "start.js",
   "license": "MIT",
   "description": "Talkback Example - Server",
   "dependencies": {},
   "devDependencies": {
-    "talkback": "^4.2.0"
+    "talkback": "*"
   },
   "author": "Ignacio Piantanida",
   "scripts": {

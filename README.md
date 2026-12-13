@@ -30,6 +30,7 @@ The CI command checks TypeScript, runs the tests, builds the package, and reruns
 After building, `pnpm run test:runtime` checks recording and playback using the compiled package.
 GitHub Actions also installs the packed package with strict engine checks and exercises recording and playback on Node.js 22.x, 24.x, and 26.x.
 Examples are standalone projects: install dependencies in each example directory before running `bash scripts/test_examples.sh` from the repository root.
+By default, all three examples load the local `dist` build. Run `USE_NPM=1 bash scripts/test_examples.sh` to test the published version selected by each example's lockfile. The `*` range allows any stable Talkback version when refreshing those lockfiles.
 
 ## Usage
 

@@ -1,15 +1,15 @@
 {
   "name": "talkback-example-request-handler",
   "version": "0.0.1",
-  "packageManager": "pnpm@12.15.0",
+  "packageManager": "pnpm@12.29.0",
   "main": "start.js",
   "license": "MIT",
   "description": "Talkback Example - Request Handler",
   "dependencies": {
-    "puppeteer": "^25.16.0"
+    "puppeteer": "^26.1.0"
   },
   "devDependencies": {
-    "talkback": "^4.2.0"
+    "talkback": "*"
   },
   "author": "Ignacio Piantanida",
   "scripts": {

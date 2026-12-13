@@ -1,25 +1,21 @@
 {
   "name": "talkback",
   "version": "4.2.0",
-  "packageManager": "pnpm@12.15.0",
+  "packageManager": "pnpm@12.29.0",
   "main": "index.js",
   "license": "MIT",
   "description": "A node.js HTTP proxy that records and playbacks requests",
   "dependencies": {
     "@types/node-fetch": "^2.6.13",
-    "ansi-regex": "6.4.0",
-    "buffer-shims": "^1.0.0",
     "content-type": "^2.1.0",
     "json5": "^2.2.3",
-    "lodash": "^4.18.1",
-    "mkdirp": "^3.0.1",
     "node-fetch": "2.7.0"
   },
   "devDependencies": {
     "@istanbuljs/nyc-config-typescript": "^1.0.2",
     "@types/chai": "^5.2.3",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^22.20.5",
+    "@types/node": "^22.20.8",
     "chai": "6.3.0",
     "cross-env": "^10.1.0",
     "del": "^9.0.1",
@@ -27,7 +23,7 @@
     "nyc": "^18.0.0",
     "source-map-support": "^0.5.21",
     "testdouble": "^4.0.0",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   },
   "engines": {

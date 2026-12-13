@@ -3,7 +3,6 @@ import { Options } from "./options"
 const fs = require("fs")
 const path = require("path")
 const JSON5 = require("json5")
-const mkdirp = require("mkdirp")
 
 import Tape from "./tape"
 import TapeMatcher from "./tape-matcher"
@@ -26,7 +25,7 @@ export default class TapeStore {
   }
 
   async load() {
-    mkdirp.sync(this.path)
+    fs.mkdirSync(this.path, {recursive: true})
 
     await this.loadTapesAtDir(this.path)
     this.logger.info(`Loaded ${this.tapes.length} tapes from ${this.path}`)
@@ -113,7 +112,7 @@ export default class TapeStore {
       result = `${result}.json5`
     }
     const dir = path.dirname(result)
-    mkdirp.sync(dir)
+    fs.mkdirSync(dir, {recursive: true})
 
     this.lastTapeId = nextTapeId
 

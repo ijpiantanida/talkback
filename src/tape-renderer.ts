@@ -5,8 +5,6 @@ import ContentEncoding from "./utils/content-encoding"
 import {Options} from "./options"
 import {ReqRes} from "./types"
 
-const bufferShim = require("buffer-shims")
-
 export default class TapeRenderer {
   private tape: Tape
 
@@ -55,9 +53,9 @@ export default class TapeRenderer {
         return await contentEncoding.compressedBody(bufferContent)
       }
 
-      return bufferShim.from(bufferContent)
+      return Buffer.from(bufferContent)
     } else {
-      return bufferShim.from(rawBody, "base64")
+      return Buffer.from(rawBody, "base64")
     }
   }
 

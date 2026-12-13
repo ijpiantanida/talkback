@@ -10,15 +10,17 @@ You can use it to accelerate your integration tests or run your application agai
 
 ## Installation
 
-Talkback supports Node.js 22 and newer.
+Talkback requires Node.js 22.12.0 or newer. It ships as CommonJS and supports `require("talkback")`.
 
 ```
 pnpm add talkback
 ```
 
+For Jest on Node.js 22, start Talkback in `globalSetup` so Node.js loads `content-type` outside Jest's test environment. See the [Jest and Mocha example](examples/unit-tests).
+
 ## Development
 
-Development uses Node.js 26, TypeScript 7, and the pnpm version pinned in `package.json`. The published package supports Node.js 22 and newer. With `n` installed, `n auto` selects the development version pinned in `.node-version`. With Corepack installed, run `corepack enable` to enable pnpm.
+Development uses Node.js 26, TypeScript 7, and the pnpm version pinned in `package.json`. With `n` installed, `n auto` selects the development version pinned in `.node-version`. With Corepack installed, run `corepack enable` to enable pnpm.
 
 ```sh
 n auto
@@ -28,7 +30,7 @@ pnpm run ci
 
 The CI command checks TypeScript, runs the tests, builds the package, and reruns the tests against the build.
 After building, `pnpm run test:runtime` checks recording and playback using the compiled package.
-GitHub Actions also installs the packed package with strict engine checks and exercises recording and playback on Node.js 22.x, 24.x, and 26.x.
+GitHub Actions also installs the packed package with strict engine checks and exercises recording and playback on Node.js 22.12.0 and the latest 22.x, 24.x, and 26.x releases.
 Examples are standalone projects: install dependencies in each example directory before running `bash scripts/test_examples.sh` from the repository root.
 By default, all three examples load the local `dist` build. Run `USE_NPM=1 bash scripts/test_examples.sh` to test the published version selected by each example's lockfile. The `*` range allows any stable Talkback version when refreshing those lockfiles.
 

@@ -17,6 +17,8 @@
   },
   "author": "Ignacio Piantanida",
   "jest": {
+    "globalSetup": "<rootDir>/src/jest-setup.js",
+    "globalTeardown": "<rootDir>/src/jest-teardown.js",
     "transform": {}
   },
   "dependencies": {

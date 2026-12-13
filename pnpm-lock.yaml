@@ -193,8 +193,8 @@ importers:
         specifier: ^2.6.13
         version: 2.6.13
       content-type:
-        specifier: ^2.1.0
-        version: 2.1.0
+        specifier: ^3.1.1
+        version: 3.1.1
       json5:
         specifier: ^2.2.3
         version: 2.2.3
@@ -758,9 +758,9 @@ packages:
   commondir@1.0.1:
     resolution: {integrity: sha512-W9pAhw0ja1Edb5GVdIF1mjZw/ASI0AlShXM83UUGe2DVr5TdAPEA1OA8m/g8zWp9x6On7gqufY+FatDbC3MDQg==}
 
-  content-type@2.1.0:
-    resolution: {integrity: sha512-mj7UPXE0jaqaOsukNZRUEfEi2AcL7C/vwmwcHV0O97eO1E1pxBZuyjlZrx5seTaNBg1U6+o35wpa35Qfcc+7ag==}
-    engines: {node: '>=18'}
+  content-type@3.1.1:
+    resolution: {integrity: sha512-GW4qUsfFo59d0HbUibDlWv5wPz+vAAcaTWbKIuKCf0JkC7wWkSyf8f13IpXn5JkeMlB2P8iTSSIjwXljorg2vA==}
+    engines: {node: '>=22'}
 
   convert-source-map@1.9.0:
     resolution: {integrity: sha512-ASFBup0Mz1uyiIjANan1jzLQami9z1PoYSZCiiYW2FczPbenXc45FZdBZLzOT+r6+iciuEModtmCti+hjaAk0A==}
@@ -1829,7 +1829,7 @@ snapshots:
 
   commondir@1.0.1: {}
 
-  content-type@2.1.0: {}
+  content-type@3.1.1: {}
 
   convert-source-map@1.9.0: {}
 

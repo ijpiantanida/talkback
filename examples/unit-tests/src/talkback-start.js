@@ -8,7 +8,7 @@ if (process.env.USE_NPM) {
 
 let talkbackInstance
 
-module.exports = function talkbackStart() {
+module.exports = async function talkbackStart() {
   if (!talkbackInstance) {
     talkbackInstance = talkback({
       host: "http://localhost:8080",
@@ -19,7 +19,7 @@ module.exports = function talkbackStart() {
       ignoreHeaders: ["user-agent", "referer", "accept", "accept-encoding", "connection"]
     })
 
-    talkbackInstance.start()
+    await talkbackInstance.start()
   }
 
   return talkbackInstance

@@ -1,0 +1,9 @@
+packages:
+  - '.'
+
+allowBuilds:
+  esbuild: true
+
+overrides:
+  'glob@<14.0.6': ^14.0.6
+  'minimatch@<11.0.8': ^11.0.8

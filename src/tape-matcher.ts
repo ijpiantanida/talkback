@@ -1,11 +1,10 @@
+import {isDeepStrictEqual} from "node:util"
 import ContentEncoding from "./utils/content-encoding"
 import MediaType from "./utils/media-type"
 import {Options} from "./options"
 import Tape from "./tape"
 import {Req} from "./types"
 import {Logger} from "./logger"
-
-const isEqual = require("lodash/isEqual")
 
 export default class TapeMatcher {
   private readonly tape: Tape
@@ -46,7 +45,7 @@ export default class TapeMatcher {
     if (contentEncoding.isUncompressed() && mediaType.isJSON() && req.body.length > 0 && otherReq.body.length > 0) {
       const parsedReqBody = JSON.parse(req.body.toString())
       const parsedOtherReqBody = JSON.parse(otherReq.body.toString())
-      sameBody = isEqual(parsedReqBody, parsedOtherReqBody)
+      sameBody = isDeepStrictEqual(parsedReqBody, parsedOtherReqBody)
     } else {
       sameBody = req.body.equals(otherReq.body)
     }

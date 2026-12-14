@@ -3,10 +3,10 @@ let talkbackStart = require("./talkback-start")
 let talkbackInstance
 
 exports.mochaHooks = {
-  beforeAll() {
-    talkbackInstance = talkbackStart()
+  async beforeAll() {
+    talkbackInstance = await talkbackStart()
   },
-  afterAll() {
-    talkbackInstance.close()
+  afterAll(done) {
+    talkbackInstance.close(done)
   }
 }

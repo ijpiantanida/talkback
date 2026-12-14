@@ -1,11 +1,12 @@
 {
   "name": "talkback-example-request-handler",
   "version": "0.0.1",
+  "packageManager": "pnpm@12.29.0",
   "main": "start.js",
   "license": "MIT",
   "description": "Talkback Example - Request Handler",
   "dependencies": {
-    "puppeteer": "^22.6.0"
+    "puppeteer": "^26.1.0"
   },
   "devDependencies": {
     "talkback": "*"

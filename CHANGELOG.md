@@ -1,9 +1,16 @@
 # Changelog
-## Unreleased
-- Require Node.js 22.12.0 or newer so the CommonJS package can load `content-type` 3. The `require("talkback")` API is unchanged.
-- Pin Node.js 26 for development in `.node-version` for `n auto`.
-- Migrate development, examples, and CI from Yarn to pnpm 12.
-- Upgrade TypeScript to 7 and update dependencies.
+## v5.0.0
+
+### Upgrading from 4.x
+
+- **Breaking change** — Talkback now requires Node.js 22.12.0 or newer. The CommonJS API (`require("talkback")`) and the tape format are unchanged.
+- If you use Jest on Node.js 22, start Talkback in `globalSetup` so Node can load the ES module dependency `content-type` 3. See the [Jest example](examples/unit-tests).
+
+### Other changes
+
+- Use Node.js built-ins for request IDs, JSON comparisons, buffer creation and recursive directory creation. Remove the unused direct dependency on `ansi-regex`.
+- Update the development toolchain to Node.js 26, pnpm 12 and TypeScript 7.
+- Test the packed npm package on Node.js 22.12.0, 22.x, 24.x and 26.x before publishing.
 
 ## v4.2.0
 - Add [`httpClient` option](/README.md#http-client-options)

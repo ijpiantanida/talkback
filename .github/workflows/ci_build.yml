@@ -5,10 +5,19 @@ on: [push, pull_request]
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.package.outputs.version }}
     steps:
       - uses: actions/checkout@v7
-      - name: Get version
-        run: TALKBACK_VERSION=$(cat package.json | jq -r '.version') && echo "TALKBACK_VERSION=$TALKBACK_VERSION" >> $GITHUB_ENV && echo $TALKBACK_VERSION
+      - name: Read package version and verify release tag
+        id: package
+        run: |
+          version=$(jq -r '.version' package.json)
+          if [[ "$GITHUB_REF" == refs/tags/v* && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Expected tag v$version, got $GITHUB_REF_NAME"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Use Node.js from .node-version
         uses: actions/setup-node@v7
         with:
@@ -24,16 +33,10 @@ jobs:
           pnpm --dir dist pack --pack-destination "$RUNNER_TEMP/talkback-package"
       - uses: actions/upload-artifact@v7
         with:
-          name: talkback-package-${{ env.TALKBACK_VERSION }}
+          name: talkback-package-${{ steps.package.outputs.version }}
           path: ${{ runner.temp }}/talkback-package/*.tgz
           retention-days: 1
-      - name: Save artifact
-        if: ${{ success() && contains(github.ref, 'refs/tags/v') }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: talkback-dist-${{ env.TALKBACK_VERSION }}
-          path: ./dist
-          retention-days: 1
+          if-no-files-found: error
   runtime-compatibility:
     needs: build
     runs-on: ubuntu-latest
@@ -43,18 +46,16 @@ jobs:
         node-version: ['22.12.0', '22.x', '24.x', '26.x']
     steps:
       - uses: actions/checkout@v7
-      - name: Get version
-        run: TALKBACK_VERSION=$(node -p "require('./package.json').version") && echo "TALKBACK_VERSION=$TALKBACK_VERSION" >> $GITHUB_ENV
       - uses: actions/download-artifact@v8
         with:
-          name: talkback-package-${{ env.TALKBACK_VERSION }}
+          name: talkback-package-${{ needs.build.outputs.version }}
           path: ${{ runner.temp }}/talkback-package
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
           package-manager-cache: false
-      - name: Install and test the published package
+      - name: Install and test the packed package
         run: |
           runtime_directory=$(mktemp -d)
           printf '{"private":true}\n' > "$runtime_directory/package.json"
@@ -62,23 +63,23 @@ jobs:
           node scripts/test-runtime.js "$runtime_directory"
   publish:
     needs: [build, runtime-compatibility]
-    if: ${{ success() && contains(github.ref, 'refs/tags/v') }}
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
-      - name: Get version
-        run: TALKBACK_VERSION=$(cat package.json | jq -r '.version') && echo "TALKBACK_VERSION=$TALKBACK_VERSION" >> $GITHUB_ENV && echo $TALKBACK_VERSION
+        with:
+          persist-credentials: false
       - name: Use Node.js from .node-version
         uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
-          registry-url: 'https://registry.npmjs.org'
-      - uses: pnpm/action-setup@v6
+          package-manager-cache: false
       - uses: actions/download-artifact@v8
         with:
-          name: talkback-dist-${{ env.TALKBACK_VERSION }}
-          path: ./dist
-      - run: pnpm publish --no-git-checks
-        working-directory: dist
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          name: talkback-package-${{ needs.build.outputs.version }}
+          path: ${{ runner.temp }}/talkback-package
+      - name: Publish the tested tarball with npm trusted publishing
+        run: npm publish "$RUNNER_TEMP/talkback-package/"*.tgz --access public
